@@ -1,0 +1,484 @@
+{
+  "info": {
+    "_postman_id": "aef1c568-cb21-4533-9487-c5f635da57d9",
+    "name": "Get Random Cat Picture",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34784835",
+    "_collection_link": "https://go.postman.co/collection/34784835-aef1c568-cb21-4533-9487-c5f635da57d9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Cat",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "value",
+              "value": "{{apiKeyCat}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "X-API-KEY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "YOUR-API-KEY",
+            "description": "[optional] without it only the a basic set of images can be searched"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrlCat}}/images/search?limit=1",
+          "host": [
+            "{{baseUrlCat}}"
+          ],
+          "path": [
+            "images",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "size",
+              "value": "med",
+              "description": "[optional] thumb , small, med or full - small is perfect for Discord",
+              "disabled": true
+            },
+            {
+              "key": "mime_types",
+              "value": "jpg",
+              "description": "[optional] a comma separated string of types to return e.g. jpg,png for static, or gif for gifs",
+              "disabled": true
+            },
+            {
+              "key": "format",
+              "value": "json",
+              "description": "[optional] json | src",
+              "disabled": true
+            },
+            {
+              "key": "has_breeds",
+              "value": "true",
+              "description": "[optional] - only return images with breed data",
+              "disabled": true
+            },
+            {
+              "key": "order",
+              "value": "RANDOM",
+              "description": "[optional] default:RANDOM - RANDOM | ASC | DESC",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "[optional] paginate through results",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "1",
+              "description": "[optional] number of results to return, up to 25 with a valid API-Key"
+            }
+          ]
+        },
+        "description": "Searches or returns Random selection from all approved images. Default is to return RANDOM images, but with an API-Key you can use 'order=DESC' or 'order=ASC' along with the 'page' and 'limit' parameters to paginate through them in the order they were approved.\n\nPagination-Count, Pagination-Page, and Pagination-Limit headers are present in the response so you know the total number of images that can be paginated through for the passed search filters."
+      },
+      "response": [
+        {
+          "name": "OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "description": "[optional] without it only the a basic set of images can be searched",
+                "key": "x-api-key",
+                "value": "YOUR-API-KEY"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: apikey",
+                "key": "X-API-KEY",
+                "value": "<API Key>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/images/search?size=med&mime_types=jpg&format=json&has_breeds=true&order=RANDOM&page=0&limit=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "[optional] thumb , small, med or full - small is perfect for Discord",
+                  "key": "size",
+                  "value": "med"
+                },
+                {
+                  "description": "[optional] a comma separated string of types to return e.g. jpg,png for static, or gif for gifs",
+                  "key": "mime_types",
+                  "value": "jpg"
+                },
+                {
+                  "description": "[optional] json | src",
+                  "key": "format",
+                  "value": "json"
+                },
+                {
+                  "description": "[optional] - only return images with breed data",
+                  "key": "has_breeds",
+                  "value": "true"
+                },
+                {
+                  "description": "[optional] default:RANDOM - RANDOM | ASC | DESC",
+                  "key": "order",
+                  "value": "RANDOM"
+                },
+                {
+                  "description": "[optional] paginate through results",
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "description": "[optional] number of results to return, up to 25 with a valid API-Key",
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Cache-Control",
+              "value": "post-check=0, pre-check=0"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Content-Length",
+              "value": "318"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Date",
+              "value": "Sun, 20 May 2018 05:20:42 GMT"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Expires",
+              "value": "Tue, 03 Jul 2001 06:00:00 GMT"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Last-Modified",
+              "value": "Sun May 20 2018 15:20:42 GMT+1000 (AEST)"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-Response-Time",
+              "value": "66ms"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": \"Hylo4Snaf\",\n  \"url\": \"https://cdn.thedogapi.com/images/Hylo4Snaf.jpeg\",\n  \"width\": 1200,\n  \"height\": 922,\n  \"mime_type\": \"image/jpeg\",\n  \"breeds\": [\n    {\n      \"id\": 235,\n      \"name\": \"Spanish Water Dog\",\n      \"weight\": \" 30 to 50 pounds\",\n      \"height\": \"16 to 20 inches at the shoulder\",\n      \"life_span\": \"12 to 15 years\",\n      \"breed_group\": \"Sporting\"\n    }\n  ],\n  \"categories\": []\n}"
+        },
+        {
+          "name": "Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "description": "[optional] without it only the a basic set of images can be searched",
+                "key": "x-api-key",
+                "value": "YOUR-API-KEY"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: apikey",
+                "key": "X-API-KEY",
+                "value": "<API Key>"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/images/search?size=med&mime_types=jpg&format=json&has_breeds=true&order=RANDOM&page=0&limit=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images",
+                "search"
+              ],
+              "query": [
+                {
+                  "description": "[optional] thumb , small, med or full - small is perfect for Discord",
+                  "key": "size",
+                  "value": "med"
+                },
+                {
+                  "description": "[optional] a comma separated string of types to return e.g. jpg,png for static, or gif for gifs",
+                  "key": "mime_types",
+                  "value": "jpg"
+                },
+                {
+                  "description": "[optional] json | src",
+                  "key": "format",
+                  "value": "json"
+                },
+                {
+                  "description": "[optional] - only return images with breed data",
+                  "key": "has_breeds",
+                  "value": "true"
+                },
+                {
+                  "description": "[optional] default:RANDOM - RANDOM | ASC | DESC",
+                  "key": "order",
+                  "value": "RANDOM"
+                },
+                {
+                  "description": "[optional] paginate through results",
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "description": "[optional] number of results to return, up to 25 with a valid API-Key",
+                  "key": "limit",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Content-Length",
+              "value": "141"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Date",
+              "value": "Sun, 19 Aug 2018 12:40:57 GMT"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Server",
+              "value": "Apache/2.4.33 (Amazon)"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Strict-Transport-Security",
+              "value": "max-age=15552000; includeSubDomains"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "disabled": false,
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "key": "X-XSS-Protection",
+              "value": "1; mode=block"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": \"Hylo4Snaf\",\n    \"url\": \"https://cdn.thedogapi.com/images/Hylo4Snaf.jpeg\",\n    \"width\": 1200,\n    \"height\": 922,\n    \"mime_type\": \"image/jpeg\",\n    \"breeds\": [\n      {\n        \"id\": 235,\n        \"name\": \"Spanish Water Dog\",\n        \"weight\": \" 30 to 50 pounds\",\n        \"height\": \"16 to 20 inches at the shoulder\",\n        \"life_span\": \"12 to 15 years\",\n        \"breed_group\": \"Sporting\"\n      }\n    ],\n    \"categories\": []\n  },\n  {\n    \"id\": \"Hylo4Snaf\",\n    \"url\": \"https://cdn.thedogapi.com/images/Hylo4Snaf.jpeg\",\n    \"width\": 1200,\n    \"height\": 922,\n    \"mime_type\": \"image/jpeg\",\n    \"breeds\": [\n      {\n        \"id\": 235,\n        \"name\": \"Spanish Water Dog\",\n        \"weight\": \" 30 to 50 pounds\",\n        \"height\": \"16 to 20 inches at the shoulder\",\n        \"life_span\": \"12 to 15 years\",\n        \"breed_group\": \"Sporting\"\n      }\n    ],\n    \"categories\": []\n  }\n]"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
